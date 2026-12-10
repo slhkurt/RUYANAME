@@ -29,6 +29,7 @@ room-ktx={module="androidx.room:room-ktx",version.ref="room"}
 datastore={module="androidx.datastore:datastore-preferences",version.ref="datastore"}
 retrofit={module="com.squareup.retrofit2:retrofit",version.ref="retrofit"}
 retrofit-scalars={module="com.squareup.retrofit2:converter-scalars",version.ref="retrofit"}
+retrofit-gson={module="com.squareup.retrofit2:converter-gson",version.ref="retrofit"}
 serialization={module="org.jetbrains.kotlinx:kotlinx-serialization-json",version.ref="serialization"}
 ads={module="com.google.android.gms:play-services-ads",version.ref="ads"}
 coroutines={module="org.jetbrains.kotlinx:kotlinx-coroutines-android",version.ref="coroutines"}
