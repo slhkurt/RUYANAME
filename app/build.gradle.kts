@@ -25,5 +25,6 @@ dependencies {
  ksp("androidx.room:room-compiler:${libs.versions.room.get()}")
  implementation(libs.datastore);implementation(libs.retrofit);implementation(libs.retrofit.scalars);implementation(libs.retrofit.gson)
  implementation(libs.serialization);implementation(libs.ads);implementation(libs.coroutines)
+ testImplementation(libs.junit)
  debugImplementation(libs.compose.tooling)
 }

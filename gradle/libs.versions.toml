@@ -13,6 +13,7 @@ serialization="1.9.0"
 ads="24.9.0"
 core="1.17.0"
 coroutines="1.10.2"
+junit="4.13.2"
 [libraries]
 core={module="androidx.core:core-ktx",version.ref="core"}
 activity={module="androidx.activity:activity-compose",version.ref="activity"}
@@ -33,6 +34,7 @@ retrofit-gson={module="com.squareup.retrofit2:converter-gson",version.ref="retro
 serialization={module="org.jetbrains.kotlinx:kotlinx-serialization-json",version.ref="serialization"}
 ads={module="com.google.android.gms:play-services-ads",version.ref="ads"}
 coroutines={module="org.jetbrains.kotlinx:kotlinx-coroutines-android",version.ref="coroutines"}
+junit={module="junit:junit",version.ref="junit"}
 [plugins]
 android-application={id="com.android.application",version.ref="agp"}
 kotlin-android={id="org.jetbrains.kotlin.android",version.ref="kotlin"}
