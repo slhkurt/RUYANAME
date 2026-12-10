@@ -10,7 +10,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.google.android.gms.ads.*
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
-import kotlinx.coroutines.runBlocking
 private val Context.adStore by preferencesDataStore("ruyaname_ads")
 object AdManager {
  const val TEST_BANNER_ID="ca-app-pub-3940256099942544/6300978111"
@@ -21,9 +20,12 @@ object AdManager {
   if(!ADS_ENABLED)return
   AndroidView(modifier=modifier,factory={ctx->AdView(ctx).apply{setAdSize(AdSize.BANNER);adUnitId=TEST_BANNER_ID;loadAd(AdRequest.Builder().build())}})
  }
- fun maybeShowInterstitial(activity:Activity,onFinished:()->Unit={}) {
+ suspend fun maybeShowInterstitial(activity:Activity,onFinished:()->Unit={}) {
   if(!ADS_ENABLED){onFinished();return}
-  val count=runBlocking { var n=0;activity.adStore.edit { p->n=(p[countKey]?:0)+1;p[countKey]=n };n }
+  val count=activity.adStore.edit { prefs ->
+   val next=(prefs[countKey]?:0)+1
+   prefs[countKey]=next
+  }[countKey]?:0
   if(count<3||count%3!=0){onFinished();return}
   InterstitialAd.load(activity,TEST_INTERSTITIAL_ID,AdRequest.Builder().build(),object:InterstitialAdLoadCallback(){
    override fun onAdLoaded(ad:InterstitialAd){ad.fullScreenContentCallback=object:FullScreenContentCallback(){
