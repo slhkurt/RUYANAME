@@ -1,33 +1,40 @@
 # RÜYANAME — Psikolojik & Dini Rüya Rehberi
 
-Kotlin, Jetpack Compose, Material 3, Room, DataStore and Retrofit ile Android uygulaması.
+Android application foundation built with Kotlin, Jetpack Compose, Material 3, Room, DataStore and Retrofit.
 
-## İlkeler
-- Misafir ve yerel kullanım; giriş zorunlu değil.
-- Room yerel geçmiş için tek doğruluk kaynağı.
-- Duygu/bağlam seçimi, Türkçe sembol sözlüğü, psikolojik ve geleneksel yorum ayrımı.
-- Yorumlar teşhis, kehanet veya dinî hüküm değildir.
-- Geçmiş arama, favori, detay ve silme.
-- Android FileProvider ile metin/görsel paylaşım.
-- Reklamlar varsayılan olarak kapalıdır.
+## Product principles
+- Guest-first, local-first: no login wall. Room is the source of truth.
+- Turkish dream journal with emotion/context capture, search, favorites and deletion.
+- Offline deterministic symbol dictionary and optional HTTPS Gemini proxy.
+- Psychological reflection and traditional/religious interpretation are separated.
+- No diagnosis, prophecy, certainty, or religious ruling claims.
+- Android FileProvider share intents for text and designed image cards.
+- AdMob integration scaffold uses official test IDs; ads remain disabled by default.
 
-## Derleme
-JDK 17 ve Android SDK Platform 36 kurulu Android Studio ile aç. `local.properties.example` dosyasını `local.properties` olarak kopyala, SDK yolunu gir ve:
+## Build
+Use JDK 17 and Android SDK Platform 36. Copy `local.properties.example` to `local.properties`, set `sdk.dir`, then run:
 ```bash
-gradle :app:assembleDebug
-gradle :app:testDebugUnitTest
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
 ```
-İmzalı AAB için geliştiriciye ait upload key gerekir; anahtar repoya konulmaz.
+GitHub Actions builds a debug APK, runs unit tests and uploads the APK artifact. A signed release AAB requires a developer-owned upload key; no signing credentials are committed.
 
-## AI proxy
-`DREAM_API_BASE_URL` HTTPS origin olarak ayarlanır. Uygulama `v1/dream/interpret` adresine `dreamText`, `emotion`, `emotionNote` alanlarını gönderir. Yanıt JSON'u: `title`, `summary`, `emotionReflection`, `metaphors[]` (`symbol`, `religiousMeaning`, `psychologicalMeaning`, `contextNote`), `psychologicalInterpretation`, `religiousInterpretation`, `disclaimer`. Provider anahtarları yalnızca sunucuda tutulmalıdır. Proxy yoksa veya hata verirse çevrimdışı sözlük kullanılır.
+## Optional Gemini AI service
+The Supabase Edge Function is in `supabase/functions/dream-interpret`. Follow `supabase/README.md` to apply the rate-limit migration, configure server-side secrets and deploy it. Set these client properties:
+```properties
+DREAM_API_BASE_URL=https://PROJECT_REF.supabase.co/functions/v1/
+SUPABASE_URL=https://PROJECT_REF.supabase.co
+SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_PUBLIC_KEY
+```
+Only the public anon key is in the Android app. `GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `RATE_LIMIT_SALT` must remain Supabase Function secrets. If the proxy is missing or fails, the local fallback is used.
 
-## Yayın öncesi tamamlanacaklar
-- E-posta/Google auth ve bulut senkronizasyonu henüz etkin değil; gerçek sağlayıcı, RLS ve hesap silme akışı kurulmalı.
-- Sesle yazma arayüzü/izin akışı.
-- AdMob açılmadan önce UMP onayı ve bölgesel izin akışı; test ID'leri kendi AdMob ID'lerinle değiştir.
-- Paylaşım aksiyonlarını sonuç ekranına bağla ve gerçek cihazlarda doğrula.
-- Kamuya açık gizlilik politikası, Data safety, içerik derecelendirmesi, reklam beyanları ve hesap silme beyanı.
-- Gerçek cihaz testleri, erişilebilirlik, offline, yedekleme ve release imzası.
+## Current scope and deferred work
+- Guest/local mode and local data deletion are implemented.
+- Email/Google account authentication, cloud dream synchronization and server-side account deletion are not enabled yet. Do not advertise account creation until these flows are implemented and verified.
+- Speech entry uses Android's system speech-recognition activity; availability depends on the device speech service.
+- AdMob is disabled. Before enabling, integrate Google UMP consent, configure real app/ad unit IDs and complete Play ads declarations.
+- Review `PRIVACY_POLICY.md`, host it at a public stable URL and update it to match actual production services.
+- Test on real devices, accessibility settings, API 36+, offline mode, sharing targets and release signing.
 
-Google Play'in 31 Ağustos 2026 sonrası yeni uygulama/güncellemeler için yayınladığı hedef gereksinim API 36 veya üzeridir. Yayından önce Play Console'daki güncel politikaları tekrar kontrol et.
+## Google Play
+New Android phone apps and updates must target API 36 or higher under the currently published requirement effective 31 August 2026. Re-check Play Console before submission. Complete Data safety, content rating, privacy policy, app access and ads declarations accurately.
