@@ -1,0 +1,6 @@
+# Copy to local.properties; never commit the real file.
+sdk.dir=/ABSOLUTE/PATH/TO/ANDROID/SDK
+# Optional HTTPS AI proxy. Provider secrets must remain server-side.
+DREAM_API_BASE_URL=
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
