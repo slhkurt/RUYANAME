@@ -17,6 +17,7 @@ android {
  compileOptions { sourceCompatibility=JavaVersion.VERSION_17;targetCompatibility=JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget="17" }
 }
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
  implementation(libs.core);implementation(libs.activity);implementation(platform(libs.compose.bom))
  implementation(libs.compose.ui);implementation(libs.compose.preview);implementation(libs.material3);implementation(libs.icons)

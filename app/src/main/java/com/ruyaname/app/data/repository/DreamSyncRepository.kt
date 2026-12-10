@@ -6,7 +6,9 @@ interface DreamSyncRepository {
  suspend fun deleteAccountAndCloudData():Result<Unit>
 }
 class LocalOnlyDreamSyncRepository:DreamSyncRepository {
- override suspend fun upload(entries:List<DreamEntry>)=Result.failure<Unit>(IllegalStateException("Bulut eşitleme yapılandırılmadı."))
- override suspend fun download()=Result.success(emptyList())
- override suspend fun deleteAccountAndCloudData()=Result.failure<Unit>(IllegalStateException("Hesap servisi yapılandırılmadı."))
+ override suspend fun upload(entries:List<DreamEntry>):Result<Unit> =
+  Result.failure(IllegalStateException("Bulut eşitleme yapılandırılmadı."))
+ override suspend fun download():Result<List<DreamEntry>> = Result.success(emptyList<DreamEntry>())
+ override suspend fun deleteAccountAndCloudData():Result<Unit> =
+  Result.failure(IllegalStateException("Hesap servisi yapılandırılmadı."))
 }
