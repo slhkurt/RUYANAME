@@ -1,0 +1,13 @@
+package com.ruyaname.app.ui.theme
+import androidx.compose.ui.graphics.Color
+val Ivory=Color(0xFFF5F6F1)
+val WarmWhite=Color(0xFFFFFFFF)
+val MistSage=Color(0xFFECEFE8)
+val Sage=Color(0xFF4B5D3B)
+val PaleSage=Color(0xFFDCE4D4)
+val MutedGold=Color(0xFFC8A45D)
+val Charcoal=Color(0xFF1E2421)
+val SlateGreen=Color(0xFF5A655E)
+val Border=Color(0xFFDFE5DC)
+val InfoBackground=Color(0xFFF4ECE1)
+val InfoText=Color(0xFF7A521E)
